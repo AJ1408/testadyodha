@@ -13,21 +13,34 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        'https://testadyodha.onrender.com/api/contact', 
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        }
+      );
 
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(data?.message || `Request failed`);
+        throw new Error(data?.message || 'Request failed');
       }
 
       alert(data?.message || 'Message sent!');
+
+      // ✅ Clear form after submit
+      setFormData({
+        name: '',
+        email: '',
+        message: ''
+      });
+
     } catch (error) {
+      console.error(error);
       alert(error?.message || 'Error occurred');
     }
   };
